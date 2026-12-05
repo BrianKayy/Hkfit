@@ -10,7 +10,7 @@ export function generateStaticParams() { return apparelProducts.map(p => ({ slug
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const product = getApparelProduct((await params).slug);
   if (!product) return { title: "Piece not found | HKFitness", robots: { index: false } };
-  const description = `${product.description} ${product.price ?? "Coming soon"}.${product.sizes.length ? " Sizes " + product.sizes.join(", ") + "." : ""}`;
+  const description = `${product.description}${product.price ? " " + product.price + "." : ""}${product.sizes.length ? " Sizes " + product.sizes.join(", ") + "." : ""}`;
   return { title: `${product.name} | HKFitness`, description, alternates: { canonical: productPath(product.slug) }, openGraph: { title: product.name, description, url: productPath(product.slug), images: product.images.slice(0, 4).map(url => ({ url: absoluteUrl(url), alt: product.name })) } };
 }
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {

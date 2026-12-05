@@ -29,7 +29,7 @@ export default function Collection({ collection, initialCategory = "All" }: { co
     </div>
     <div className={styles.tools}>
       <div className={styles.filters} aria-label="Product categories">{(initialCategory === "All" ? (collection === "All" ? ["All","Tops","Bottoms","Sets","Accessories"] : ["All","Tops","Bottoms","Sets"]) : [initialCategory]).map(c => <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}</div>
-      <div className={styles.inputs}><input aria-label="Search apparel" placeholder="Find your next piece" value={query} onChange={e => setQuery(e.target.value)} /><select aria-label="Sort products" value={sort} onChange={e => setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+      <div className={styles.inputs}><input aria-label="Search apparel" placeholder="Find your next piece" value={query} onChange={e => setQuery(e.target.value)} />{products.some(product => product.price) && <select aria-label="Sort products" value={sort} onChange={e => setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>}</div>
     </div>
     <div className={styles.grid}>{products.map(p => <ApparelProductCard key={p.slug} product={p} />)}</div>
     {!products.length && <div className={styles.empty}><h2>No pieces found.</h2><p>Try a different search or category.</p><button className="text-link" onClick={() => { setCategory(initialCategory); setQuery(""); }}>Clear filters</button></div>}

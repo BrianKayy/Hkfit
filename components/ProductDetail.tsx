@@ -28,7 +28,7 @@ export default function ProductDetail({ product }: { product: ApparelProduct }) 
     <div className={styles.details}>
       <p className="eyebrow">{product.category} / The new collection</p>
       <h1>{product.name}</h1>
-      <p className={styles.price}>{product.price ?? "Price coming soon"}</p>
+      {(product.price || product.upcoming) && <p className={styles.price}>{product.price ?? "Price coming soon"}</p>}
       <p className={styles.description}>{product.description}</p>
       <fieldset className={styles.fieldset}>
         <legend>Colour <span>{color || "Details coming soon"}</span></legend>
@@ -45,7 +45,7 @@ export default function ProductDetail({ product }: { product: ApparelProduct }) 
       </fieldset>}
       {sizeError && <p className={styles.notice} id="size-error" role="alert">Please select a size above.</p>}
       <div className={styles.purchase}>
-        {!product.price ? <p>Coming soon</p> : canAdd ? <AddToCartButton item={{ slug: product.slug, name: product.name, price: product.price, image: selectedColor?.image ?? product.images[0] ?? "", color, size }} /> : <button type="button" disabled={!color} onClick={() => setSizeError(true)}>{color ? "Select a size" : "Coming soon"}<span>+</span></button>}
+        {product.upcoming ? <p>Coming soon</p> : canAdd ? <AddToCartButton item={{ slug: product.slug, name: product.name, price: product.price, image: selectedColor?.image ?? product.images[0] ?? "", color, size }} /> : <button type="button" disabled={!color} onClick={() => setSizeError(true)}>{color ? "Select a size" : "Coming soon"}<span>+</span></button>}
       </div>
       <p className={styles.help}>Unsure about your fit? <Link href="/contact">Ask us <ArrowIcon /></Link></p>
       <div className={styles.accordions}>

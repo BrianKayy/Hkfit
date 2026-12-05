@@ -10,7 +10,7 @@ export const metadata = { title: "Gym Wear & Activewear in Dubai & UAE | HKFitne
 export default function Home() {
   const women = apparelProducts[2];
   const men = apparelProducts.find(p => p.slug === "mens-lightweight-two-piece-athletic-set")!;
-  const previews = apparelProducts.filter(product => product.price === null);
+  const previews = apparelProducts.filter(product => product.upcoming);
   const featured = ["x03-jacket", "x03-sports-bra", "x03-leggings", "3181-jacket"];
   const edit = previews.filter(product => featured.includes(product.slug));
   return <main>

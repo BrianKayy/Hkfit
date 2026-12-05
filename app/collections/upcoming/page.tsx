@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 export default function UpcomingCollection() {
-  const previews = apparelProducts.filter(product => product.price === null);
+  const previews = apparelProducts.filter(product => product.upcoming);
   return <main>
     <header className={styles.intro}>
       <p className="eyebrow">Coming soon</p>

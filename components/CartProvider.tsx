@@ -22,7 +22,7 @@ export type CartCurrency = "AED" | "USD";
 export type CartItemInput = {
   slug: string;
   name: string;
-  price: string;
+  price: string | null;
   image: string;
   color?: string;
   size?: string;
@@ -110,11 +110,11 @@ function readStoredCart() {
       .flatMap((item) => {
         const product = getApparelProduct(item.slug);
         const color = product?.colors.find((candidate) => candidate.label === item.color);
-        if (!product?.price || !color || !item.size || !product.sizes.includes(item.size)) return [];
+        if (!product || product.upcoming || !color || !item.size || !product.sizes.includes(item.size)) return [];
         return [{
           ...item,
           name: product.name,
-          unitPriceMinor: parsePriceToMinor(product.price),
+          unitPriceMinor: product.price ? parsePriceToMinor(product.price) : 0,
           currency: "AED" as const,
           image: color.image ?? product.images[0] ?? "",
           quantity: clampQuantity(item.quantity),
@@ -207,8 +207,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         lineId: createLineId(input),
         slug: input.slug,
         name: input.name,
-        unitPriceMinor: parsePriceToMinor(input.price),
-        currency: detectCurrency(input.price),
+        unitPriceMinor: input.price ? parsePriceToMinor(input.price) : 0,
+        currency: input.price ? detectCurrency(input.price) : "AED",
         image: input.image,
         color: input.color,
         size: input.size,
