@@ -10,7 +10,9 @@ export const metadata = { title: "Gym Wear & Activewear in Dubai & UAE | HKFitne
 export default function Home() {
   const women = apparelProducts[2];
   const men = apparelProducts.find(p => p.slug === "mens-lightweight-two-piece-athletic-set")!;
-  const edit = [apparelProducts[0], apparelProducts[1], apparelProducts.find(p => p.slug === "mens-physique-zip-long-sleeve-tshirt")!, men];
+  const previews = apparelProducts.filter(product => product.price === null);
+  const featured = ["x03-jacket", "x03-sports-bra", "x03-leggings", "3181-jacket"];
+  const edit = previews.filter(product => featured.includes(product.slug));
   return <main>
     <section className={styles.hero} aria-labelledby="campaign-title">
       <Image src="/images/hk-campaign.jpeg" alt="Two models wearing the HK Fitness collection in sunlight" fill loading="eager" fetchPriority="high" sizes="100vw" />
@@ -18,13 +20,13 @@ export default function Home() {
       <div className={styles.heroContent}>
         <p className="eyebrow">HK Fitness / Collection 2026</p>
         <h1 id="campaign-title">Performance<br />in every thread</h1>
-        <div className={styles.heroBottom}><p>Apparel for women and men.<br />Explore the new collection.</p><Link href="/apparel">Explore the new collection <span><ArrowIcon /></span></Link></div>
+        <div className={styles.heroBottom}><p>Upcoming apparel and accessories.<br />{previews.length} pieces to preview.</p><Link href="/collections/upcoming">Preview the new collection <span><ArrowIcon /></span></Link></div>
       </div>
       <span className={styles.index}>01 — THE EVERYDAY SERIES</span>
     </section>
     <div className={styles.collectionNav}><span>Performance in every thread</span><Link href="/collections/womens-activewear">Women <ArrowIcon /></Link><Link href="/collections/mens-activewear">Men <ArrowIcon /></Link><Link href="/apparel">All pieces <ArrowIcon /></Link></div>
     <section className={styles.edit}>
-      <div className={styles.heading}><div><p className="eyebrow">A fresh perspective</p><h2>Your next<br /><span>everyday favourites.</span></h2></div><Link className="text-link" href="/apparel">Shop the collection <ArrowIcon /></Link></div>
+      <div className={styles.heading}><div><p className="eyebrow">Coming soon</p><h2>Preview the collection.</h2></div><Link className="text-link" href="/collections/upcoming">View all {previews.length} previews <ArrowIcon /></Link></div>
       <div className={styles.grid}>{edit.map(p => <ApparelProductCard key={p.slug} product={p} />)}</div>
     </section>
     <section className={styles.collections} aria-label="Shop collections">
