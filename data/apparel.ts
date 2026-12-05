@@ -1,3 +1,4 @@
+import upcomingProducts from "./upcoming-products.json";
 import imageFiles from "./product-images.json";
 import optimizedImages from "./optimized-images.json";
 
@@ -5,7 +6,7 @@ export type ProductColor = { label: string; value: string; image?: string };
 export type ApparelProduct = {
   slug: string;
   name: string;
-  price: string;
+  price: string | null;
   category: string;
   label: string;
   description: string;
@@ -24,6 +25,9 @@ export function imageUrl(folder: Folder, file: string) {
 }
 
 const palette: Record<string, string> = {
+  Blue: "#466fa0", "Light blue": "#abcbe1", "Honey pink": "#e8abb3", "Light green": "#abc9a0",
+  Yellow: "#e1cd63", "Dark purple": "#51415b", Red: "#af3940", Coffee: "#674b41", Khaki: "#bcae90",
+  "Off-white": "#eeeae2", "Dark grey": "#555653", "Light grey": "#c5c5bf", Apricot: "#ead0b5",
   Black: "#171817", White: "#f7f7f2", Cream: "#e7e0ce", Grey: "#8c8c88",
   Charcoal: "#4c4e4c", Burgundy: "#682f40", Pink: "#d994aa", Purple: "#a394b6",
   "Deep purple": "#574463", "Sky blue": "#b7d7de", Green: "#707e65", Navy: "#263747", Sand: "#c5b499", Teal: "#356473", Brown: "#685047",
@@ -79,6 +83,15 @@ export const apparelProducts: ApparelProduct[] = [
   product("Men-short-sleeve-shirt", "mens-short-sleeve-seamless-dry-fit-tshirt", "Short-Sleeve Shirt", 59, "Men / Tops",
     "The everyday short-sleeve essential. A pared-back piece that works with the rest of your wardrobe.",
     "One short-sleeve shirt.", [["Black","04.39.01 (2)"],["Grey","04.39.01 (1)"],["Teal","04.39.01.jpeg"]], "WhatsApp Image 2026-09-27 at 04.39.01 (2).jpeg"),
+  ...upcomingProducts.map(piece => ({
+    ...piece,
+    price: null,
+    label: "Preview",
+    description: piece.name.startsWith("H005 ") ? "Headband preview. Ten colours are planned." : "Part of the upcoming HKFitness collection.",
+    includes: ['Pants', 'Leggings', 'Shorts', 'Gloves', 'Socks'].includes(piece.name.split(" ").slice(1).join(" "))
+      ? "One pair, sold separately." : "One piece, sold separately.",
+    colors: piece.colors.map(label => ({ label, value: palette[label] })),
+  })),
 ];
 export function getApparelProduct(slug: string) {
   // Requests may contain an encoded segment while static params use the catalog text.

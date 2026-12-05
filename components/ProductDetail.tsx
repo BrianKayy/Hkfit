@@ -28,7 +28,7 @@ export default function ProductDetail({ product }: { product: ApparelProduct }) 
     <div className={styles.details}>
       <p className="eyebrow">{product.category} / The new collection</p>
       <h1>{product.name}</h1>
-      <p className={styles.price}>{product.price}</p>
+      <p className={styles.price}>{product.price ?? "Price coming soon"}</p>
       <p className={styles.description}>{product.description}</p>
       <fieldset className={styles.fieldset}>
         <legend>Colour <span>{color || "Details coming soon"}</span></legend>
@@ -39,18 +39,18 @@ export default function ProductDetail({ product }: { product: ApparelProduct }) 
         </div>
         {!product.colors.length && <p className={styles.notice}>Colour options will be added with the product photography.</p>}
       </fieldset>
-      <fieldset className={styles.fieldset} aria-describedby={sizeError ? "size-error" : undefined}>
+      {product.sizes.length > 0 && <fieldset className={styles.fieldset} aria-describedby={sizeError ? "size-error" : undefined}>
         <legend>Size <span>{size || "Select your size"}</span></legend>
         <div className={styles.sizes}>{product.sizes.map(s => <button key={s} type="button" aria-label={`Size ${s}`} aria-pressed={size === s} onClick={() => { setSize(s); setSizeError(false); }}>{s}</button>)}</div>
-      </fieldset>
+      </fieldset>}
       {sizeError && <p className={styles.notice} id="size-error" role="alert">Please select a size above.</p>}
       <div className={styles.purchase}>
-        {canAdd ? <AddToCartButton item={{ slug: product.slug, name: product.name, price: product.price, image: selectedColor?.image ?? product.images[0] ?? "", color, size }} /> : <button type="button" disabled={!color} onClick={() => setSizeError(true)}>{color ? "Select a size" : "Coming soon"}<span>+</span></button>}
+        {!product.price ? <p>Coming soon</p> : canAdd ? <AddToCartButton item={{ slug: product.slug, name: product.name, price: product.price, image: selectedColor?.image ?? product.images[0] ?? "", color, size }} /> : <button type="button" disabled={!color} onClick={() => setSizeError(true)}>{color ? "Select a size" : "Coming soon"}<span>+</span></button>}
       </div>
       <p className={styles.help}>Unsure about your fit? <Link href="/contact">Ask us <ArrowIcon /></Link></p>
       <div className={styles.accordions}>
         <details open><summary>What’s included <span>+</span></summary><p>{product.includes}</p></details>
-        <details><summary>Size & colour <span>+</span></summary><p>Available sizes: {product.sizes.join(", ")}. Select your size and colour before adding to your bag. Colours may appear slightly different across screens.</p></details>
+        <details><summary>Size & colour <span>+</span></summary><p>{product.sizes.length ? "Sizes: " + product.sizes.join(", ") + "." : "Sizing details to follow."} Colours may appear slightly different across screens.</p></details>
         <details><summary>Delivery & assistance <span>+</span></summary><p>Delivery across the UAE takes a maximum of 3 days. Contact our team for delivery charges and ordering assistance. <Link href="/contact">Get in touch <ArrowIcon /></Link></p></details>
       </div>
     </div>

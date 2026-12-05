@@ -110,7 +110,7 @@ function readStoredCart() {
       .flatMap((item) => {
         const product = getApparelProduct(item.slug);
         const color = product?.colors.find((candidate) => candidate.label === item.color);
-        if (!product || !color || !item.size || !product.sizes.includes(item.size)) return [];
+        if (!product?.price || !color || !item.size || !product.sizes.includes(item.size)) return [];
         return [{
           ...item,
           name: product.name,

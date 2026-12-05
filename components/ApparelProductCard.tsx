@@ -13,7 +13,7 @@ export default function ApparelProductCard({ product }: { product: ApparelProduc
     </Link>
     <div className={styles.info}>
       <p>{product.category}</p>
-      <div className={styles.title}><Link href={`/apparel/${product.slug}`}><h2>{product.name}</h2></Link><span>{product.price}</span></div>
+      <div className={styles.title}><Link href={`/apparel/${product.slug}`}><h2>{product.name}</h2></Link><span>{product.price ?? "Price coming soon"}</span></div>
       <div className={styles.swatches} aria-label="Available colours">{product.colors.map(c => <span key={c.label} title={c.label} style={{ background: c.value }} />)}<small>{product.colors.length ? `${product.colors.length} colour${product.colors.length === 1 ? "" : "s"}` : "Colours coming soon"}</small></div>
     </div>
   </article>;

@@ -5,7 +5,7 @@ import ApparelProductCard from "@/components/ApparelProductCard";
 import ProductMedia from "@/components/ProductMedia";
 import { apparelProducts } from "@/data/apparel";
 import styles from "./page.module.css";
-export const metadata = { title: "Gym Wear & Activewear in Dubai & UAE | HKFitness", description: "Explore HKFitness gym wear, seamless activewear sets, leggings and men’s separates. Sizes S–XL. UAE delivery within 3 days. Performance in every thread.", alternates: { canonical: "/" } };
+export const metadata = { title: "Gym Wear & Activewear in Dubai & UAE | HKFitness", description: "Explore HKFitness gym wear, seamless activewear sets, leggings and men’s separates. Sizes vary by style. UAE delivery within 3 days. Performance in every thread.", alternates: { canonical: "/" } };
 
 export default function Home() {
   const women = apparelProducts[2];
@@ -34,6 +34,6 @@ export default function Home() {
       </Link>)}
     </section>
     <section className={styles.statement}><p className="eyebrow">The HK point of view</p><h2>Performance<br /><span>in every thread</span></h2><div><p>A considered wardrobe begins with pieces you want to wear again. Clean silhouettes, a confident palette, and room to make it your own.</p><Link className="text-link" href="/about">Inside HK Fitness <ArrowIcon /></Link></div></section>
-    <section className={styles.service}><div><span>01</span><h3>A complete wardrobe</h3><p>Discover {apparelProducts.length} pieces for your everyday rotation.</p></div><div><span>02</span><h3>Find your fit</h3><p>Explore the collection in sizes S to XL.</p></div><div><span>03</span><h3>UAE delivery</h3><p>Across the UAE within a maximum of 3 days. <Link href="/contact">Ask about delivery <ArrowIcon /></Link></p></div></section>
+    <section className={styles.service}><div><span>01</span><h3>A complete wardrobe</h3><p>Discover {apparelProducts.length} pieces for your everyday rotation.</p></div><div><span>02</span><h3>Find your fit</h3><p>See each piece for its size range.</p></div><div><span>03</span><h3>UAE delivery</h3><p>Across the UAE within a maximum of 3 days. <Link href="/contact">Ask about delivery <ArrowIcon /></Link></p></div></section>
   </main>;
 }
