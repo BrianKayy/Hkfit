@@ -38,6 +38,7 @@
   font-weight: 400;
 }
 .cover h1 em { display: block; font-style: italic; color: #eedacc; }
+.word { display: inline-block; }
 .actions { display: flex; margin-top: clamp(24px, 2.65vw, 44px); }
 .primary, .secondary, .heading a, .delivery a {
   display: inline-flex;
@@ -79,9 +80,20 @@
 .swatches { margin-left: auto; display: flex; gap: 4px; }
 .swatches i { width: 10px; height: 10px; border: 1px solid #ffffff70; border-radius: 50%; }
 .delivery { padding-block: 12px; font-size: 13px; }
-@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes revealWord {
+  from { opacity: 0; clip-path: inset(0 -.16em 100% -.16em); transform: translateY(.38em); }
+  to { opacity: 1; clip-path: inset(-.2em -.16em -.35em -.16em); transform: translateY(0); }
+}
+@keyframes settlePortrait {
+  from { transform: scale(1.025); }
+  to { transform: scale(1); }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .cover { animation: enter .55s ease-out both; }
+  .photograph img { animation: settlePortrait 1.6s cubic-bezier(.2,.7,.25,1) backwards; }
+  .word { animation: revealWord .85s cubic-bezier(.18,.78,.24,1) backwards; }
+  .cover em .word:nth-child(1) { animation-delay: .18s; }
+  .cover em .word:nth-child(2) { animation-delay: .29s; }
+  .cover em .word:nth-child(3) { animation-delay: .4s; }
   .store a svg { transition: transform .4s ease-out; }
   @media (hover: hover) {
     .store a:hover svg { transform: translateX(3px); }
@@ -94,7 +106,6 @@
   .campaign::before { display: none; }
   .cover { padding: 22px 6vw 30px; }
   .cover h1 { font-size: clamp(42px, 9.8vw, 65px); }
-  .cover h1 em { display: inline; }
   .actions { margin-top: 19px; }
   .primary { min-height: 44px; }
   .preview { grid-template-columns: 1fr; gap: 24px; }

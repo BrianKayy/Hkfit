@@ -22,10 +22,17 @@ export default function Home() {
   return <main className={styles.store}>
     <section className={styles.campaign} aria-labelledby="campaign-title">
       <div className={styles.photograph}>
-        <Image src="/images/hk-gym-campaign.webp" fill sizes="(max-width: 700px) 100vw, 82vw" preload alt="Two models in a gym wearing a burgundy HKFitness set, teal shirt, charcoal shorts and matching logo socks" />
+        <Image src="/images/hk-studio-duo.webp" fill sizes="(max-width: 700px) 100vw, 82vw" preload alt="Two models in a gym wearing a burgundy activewear set, teal shirt and charcoal shorts with subtle HK branding" />
       </div>
       <div className={styles.cover}>
-        <h1 id="campaign-title">Performance <em>in every thread.</em></h1>
+        <h1 id="campaign-title">
+          <span className={styles.word}>Performance</span>{" "}
+          <em>
+            <span className={styles.word}>in</span>{" "}
+            <span className={styles.word}>every</span>{" "}
+            <span className={styles.word}>thread.</span>
+          </em>
+        </h1>
         <div className={styles.actions}>
           <Link className={styles.primary} href="/apparel">Shop the collection <ArrowIcon direction="right" /></Link>
         </div>
