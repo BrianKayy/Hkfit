@@ -22,7 +22,7 @@ export default function Home() {
   return <main className={styles.store}>
     <section className={styles.campaign} aria-labelledby="campaign-title">
       <div className={styles.photograph}>
-        <Image src="/images/hk-studio-duo.webp" fill sizes="(max-width: 700px) 100vw, 82vw" preload alt="Two models in a gym wearing a burgundy activewear set, teal shirt and charcoal shorts with subtle HK branding" />
+        <Image src="/images/hk-headband-campaign.webp" fill sizes="(max-width: 700px) 100vw, 82vw" preload alt="Two athletes in a gym, one in a burgundy set and the other in a teal shirt, charcoal shorts and a white HK headband" />
       </div>
       <div className={styles.cover}>
         <h1 id="campaign-title">

@@ -26,7 +26,7 @@ const bodoni = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
-  openGraph: { type: "website", siteName: "HKFitness", locale: "en_AE", images: [{ url: "/images/hk-studio-duo.webp", width: 1774, height: 887, alt: "HKFitness gym apparel campaign" }] },
+  openGraph: { type: "website", siteName: "HKFitness", locale: "en_AE", images: [{ url: "/images/hk-headband-campaign.webp", width: 1774, height: 887, alt: "Two athletes in HKFitness apparel, one wearing a white HK headband" }] },
   twitter: { card: "summary_large_image" },
   title: "HKFitness | Performance in every thread",
   description: "Performance in every thread. Discover HKFitness apparel for women and men.",
