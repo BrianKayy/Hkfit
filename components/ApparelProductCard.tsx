@@ -4,10 +4,10 @@ import type { ApparelProduct } from "@/data/apparel";
 import ProductMedia from "./ProductMedia";
 import styles from "./ApparelProductCard.module.css";
 
-export default function ApparelProductCard({ product }: { product: ApparelProduct }) {
+export default function ApparelProductCard({ product, sizes = "(max-width: 700px) 46vw, (max-width: 1000px) 31vw, 23vw" }: { product: ApparelProduct; sizes?: string }) {
   return <article className={styles.card}>
     <Link href={`/apparel/${product.slug}`} className={styles.visual} aria-label={`View ${product.name}`}>
-      <ProductMedia src={product.images[0]} alt={product.name} sizes="(max-width: 700px) 46vw, (max-width: 1000px) 31vw, 23vw" />
+      <ProductMedia src={product.images[0]} alt={product.name} sizes={sizes} />
       <span className={styles.tag}>{product.images.length ? product.label : "Preview"}</span>
       <span className={styles.discover}>Discover this piece <span><ArrowIcon /></span></span>
     </Link>

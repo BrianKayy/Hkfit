@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ArrowIcon from "@/components/ArrowIcon";
-import ProductMedia from "@/components/ProductMedia";
+import ApparelProductCard from "@/components/ApparelProductCard";
 import { apparelProducts } from "@/data/apparel";
 import styles from "./page.module.css";
 
@@ -11,9 +11,9 @@ export const metadata = {
   alternates: { canonical: "/" },
 };
 
-const edits = [
-  { name: "Women’s activewear", slug: "womens-activewear", cover: "womens-high-waisted-v-flare-leggings" },
-  { name: "Men’s activewear", slug: "mens-activewear", cover: "mens-lightweight-two-piece-athletic-set" },
+const collections = [
+  { audience: "Women", title: "Women’s activewear", slug: "womens-activewear" },
+  { audience: "Men", title: "Men’s activewear", slug: "mens-activewear" },
 ];
 
 export default function Home() {
@@ -31,16 +31,22 @@ export default function Home() {
         </div>
       </div>
     </section>
-    <section className={styles.editorial} aria-labelledby="edit-title">
-      <div className={styles.heading}><h2 id="edit-title">The collections</h2><Link href="/apparel">All apparel <ArrowIcon /></Link></div>
-      <div className={styles.edits}>{edits.map(edit => {
-        const product = apparelProducts.find(piece => piece.slug === edit.cover);
-        return <Link href={`/collections/${edit.slug}`} key={edit.slug} className={styles.edit}>
-          <div className={styles.portrait}><ProductMedia src={product?.images[0]} alt={product?.name ?? edit.name} sizes="(max-width: 600px) 90vw, 47vw" /></div>
-          <div className={styles.caption}><h3>{edit.name}</h3><span><ArrowIcon /></span></div>
-        </Link>;
-      })}</div>
-    </section>
+    {collections.map(({ audience, title, slug }) => {
+      const products = apparelProducts.filter(product =>
+        !product.upcoming && product.images.length > 0 && product.category.startsWith(`${audience} /`)
+      );
+      if (!products.length) return null;
+      return <section key={slug} className={styles.editorial} aria-labelledby={slug}>
+        <div className={styles.heading}>
+          <h2 id={slug}>{title}</h2>
+          <Link href={`/collections/${slug}`} aria-label={`View all ${title.toLowerCase()}`}>View all <ArrowIcon /></Link>
+        </div>
+        <div className={styles.products}>
+          {products.map(product => <ApparelProductCard key={product.slug} product={product}
+            sizes="(max-width: 700px) 45vw, 30vw" />)}
+        </div>
+      </section>;
+    })}
     <section className={styles.preview} aria-labelledby="preview-title">
       <div><p className={styles.kicker}>Collection preview</p><h2 id="preview-title">The X03 <br />separates</h2>
         <p>One colour palette. Three pieces to choose individually.</p>
