@@ -1,18 +1,18 @@
-.footer { background: #22261d; color: #ecefe4; padding: 70px 5vw 25px; }
+.footer { background: #211d1a; color: #f4ece8; padding: 70px 5vw 25px; }
 .top { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.3fr; gap: 40px; padding-bottom: 65px; }
 .logo { display: inline-block; margin-bottom: 20px; }
-.top p { font-size: 11px; line-height: 1.9; color: #acb39d; }
+.top p { font-size: 11px; line-height: 1.9; color: #d2c4b9; }
 .top nav { display: flex; flex-direction: column; gap: 16px; font-size: 11px; }
-.top nav h2 { font-size: 9px; text-transform: uppercase; letter-spacing: .13em; margin: 10px 0 15px; color: #acb39d; }
+.top nav h2 { font-size: 9px; text-transform: uppercase; letter-spacing: .13em; margin: 10px 0 15px; color: #d2c4b9; }
 .top a:hover { color: white; }
 .note h2 { font-size: 35px; font-weight: 450; line-height: 1.15; letter-spacing: -.025em; margin: 20px 0 28px; }
-.bottom { border-top: 1px solid #424938; padding-top: 24px; display: flex; justify-content: space-between; font-size: 9px; color: #a8af9b; gap: 20px; }
+.bottom { border-top: 1px solid #534942; padding-top: 24px; display: flex; justify-content: space-between; font-size: 9px; color: #c9b9c0; gap: 20px; }
 @media(max-width:700px) { .top { grid-template-columns: 1fr 1fr; gap: 35px 20px; }.footer { padding: 45px 24px 24px; }.bottom { flex-wrap: wrap; }.note h2 { font-size: 28px; } }
 
 .top nav h2 { font-family: var(--font-body), Arial, sans-serif; }
-.payments { border-top: 1px solid #424938; padding: 24px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.payments { border-top: 1px solid #534942; padding: 24px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .payments h2 { margin: 0 0 8px; font-family: var(--font-body), Arial, sans-serif; font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
-.payments p { margin: 0; max-width: 280px; font-size: 10px; line-height: 1.7; color: #acb39d; }
+.payments p { margin: 0; max-width: 280px; font-size: 10px; line-height: 1.7; color: #d2c4b9; }
 .paymentLogos { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .paymentLogos li { width: 60px; height: 40px; overflow: hidden; border-radius: 4px; background: #fff; }
 .paymentLogos img { display: block; width: 100%; height: 100%; object-fit: contain; }

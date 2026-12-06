@@ -14,7 +14,10 @@ const inter = localFont({
 });
 
 const bodoni = localFont({
-  src: "../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-normal.woff2",
+  src: [
+    { path: "../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-normal.woff2", style: "normal", weight: "400 900" },
+    { path: "../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-italic.woff2", style: "italic", weight: "400 900" },
+  ],
   variable: "--font-bodoni",
   display: "swap",
   weight: "400 900",
@@ -23,7 +26,7 @@ const bodoni = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
-  openGraph: { type: "website", siteName: "HKFitness", locale: "en_AE", images: [{ url: "/images/hk-campaign.jpeg", width: 1280, height: 853, alt: "HKFitness apparel collection" }] },
+  openGraph: { type: "website", siteName: "HKFitness", locale: "en_AE", images: [{ url: "/images/hk-gym-campaign.webp", width: 1774, height: 887, alt: "HKFitness gym apparel campaign" }] },
   twitter: { card: "summary_large_image" },
   title: "HKFitness | Performance in every thread",
   description: "Performance in every thread. Discover HKFitness apparel for women and men.",

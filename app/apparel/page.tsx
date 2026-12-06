@@ -4,5 +4,5 @@ export const metadata = { title: "Activewear for Women & Men | HKFitness", descr
 export default async function ApparelPage({ searchParams }: { searchParams: Promise<{ collection?: string }> }) {
   const params = await searchParams;
   const collection = ["Women","Men"].includes(params.collection ?? "") ? params.collection! : "All";
-  return <main><header className={styles.intro}><p className="eyebrow">HK Fitness / The new collection</p><div><h1>{collection === "All" ? "THE EVERYDAY EDIT." : `${collection.toUpperCase()}. REDEFINED.`}</h1><p>Clean lines. Confident colours.<br />The pieces you’ll keep coming back to.</p></div></header><Collection key={collection} collection={collection} /></main>;
+  return <main><header className={styles.intro}><p className="eyebrow">HKFitness apparel</p><div><h1>{collection === "All" ? "The apparel collection" : `${collection}’s activewear`}</h1><p>Sets, separates and accessories.<br />Browse the collection or find a specific piece.</p></div></header><Collection key={collection} collection={collection} /></main>;
 }
