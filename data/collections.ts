@@ -1,9 +1,36 @@
 import { apparelProducts } from "./apparel";
 
 export const collections = [
-  { slug: "womens-activewear", name: "Women’s activewear", audience: "Women", category: "All", description: "Explore women’s seamless activewear sets and high-waist flared leggings. Compare two-piece and three-piece looks, colours and sizes S–XL.", guide: "Choose a coordinated set when you want pieces to wear together, or separate leggings to pair with your existing wardrobe. The two-piece set has a wide-leg silhouette; the three-piece set offers another coordinated option. Check each product’s gallery and included items before choosing.", question: "What is in the women’s collection?", answer: "The collection includes a three-piece seamless set, a two-piece seamless wide-leg set, and high-waist flared leggings." },
-  { slug: "mens-activewear", name: "Men’s activewear", audience: "Men", category: "All", description: "Explore men’s gym wear and everyday activewear: short- and long-sleeve shirts, shorts, pants and a matching zip-up set. Explore colours and sizes by style.", guide: "Build your outfit from separates or choose a matching set. Pair a short-sleeve shirt with shorts for a simple combination, or choose pants and long sleeves for more coverage. The zip-up set includes a top and matching bottoms; shirts are sold separately from the bottoms shown.", question: "Can I buy men’s tops and bottoms separately?", answer: "Yes. Shirts, shorts and pants are individual products. The Zip-Up Set is a matching top-and-bottoms set. Each product page explains what is included." },
-  { slug: "seamless-activewear-sets", name: "Seamless activewear sets", audience: "Women", category: "Sets", description: "Compare HKFitness women’s two-piece and three-piece seamless activewear sets. Explore wide-leg styling, colour options and sizes S–XL.", guide: "Start with the silhouette you prefer. The two-piece seamless set features a wide-leg shape. Browse the individual galleries to compare the looks, then select a colour and size on the product page.", question: "How do the two seamless sets differ?", answer: "The two-piece option has a wide-leg silhouette. The other option includes three pieces. Both are offered in S, M, L and XL. Available colour options are listed on each product page." },
+  {
+    "slug": "womens-activewear",
+    "name": "Women’s activewear",
+    "audience": "Women",
+    "category": "All",
+    "description": "Explore the women’s three-piece seamless set and high-waist flared leggings, alongside previews of upcoming separates.",
+    "guide": "Choose the three-piece set for a coordinated outfit or the flared leggings for a pair to style with your own tops. Upcoming jackets, bras and pants each have their own size and colour options.",
+    "question": "Are upcoming women’s styles sold individually?",
+    "answer": "Yes. Each preview lists the individual piece and its planned sizes and colours."
+  },
+  {
+    "slug": "mens-activewear",
+    "name": "Men’s activewear",
+    "audience": "Men",
+    "category": "All",
+    "description": "Browse Everyday Pants and the matching Zip-Up Set. Preview upcoming men’s separates and explore sizes and colours by style.",
+    "guide": "Everyday Pants are a standalone piece. Choose the Zip-Up Set when you want matching layers, or explore the upcoming 3181 jacket and pants as individual pieces.",
+    "question": "What comes with the men’s Zip-Up Set?",
+    "answer": "The set includes a zip-up top and matching bottoms. You can also choose Everyday Pants as a separate item."
+  },
+  {
+    "slug": "seamless-activewear-sets",
+    "name": "Seamless activewear sets",
+    "audience": "Women",
+    "category": "Sets",
+    "description": "Explore the HKFitness women’s three-piece seamless activewear set in sizes S–XL. View the gallery and compare colour options.",
+    "guide": "Choose a colour on the three-piece set’s product page to see the matching look. The gallery shows the silhouette and the size selector lists options for the set.",
+    "question": "Which sizes does the three-piece seamless set come in?",
+    "answer": "The set comes in S, M, L and XL."
+  }
 ] as const;
 
 export function collectionProducts(collection: typeof collections[number]) {

@@ -12,8 +12,8 @@ export const metadata = {
 };
 
 const collections = [
-  { audience: "Women", title: "Women’s activewear", slug: "womens-activewear" },
-  { audience: "Men", title: "Men’s activewear", slug: "mens-activewear" },
+  { audience: "Women", title: "Women’s activewear", slug: "womens-activewear", featuredPreviews: ["h001-jacket", "h001-sports-bra", "h001-leggings"] },
+  { audience: "Men", title: "Men’s activewear", slug: "mens-activewear", featuredPreviews: ["3181-jacket", "3181-pants"] },
 ];
 
 export default function Home() {
@@ -31,9 +31,9 @@ export default function Home() {
         </div>
       </div>
     </section>
-    {collections.map(({ audience, title, slug }) => {
+    {collections.map(({ audience, title, slug, featuredPreviews }) => {
       const products = apparelProducts.filter(product =>
-        !product.upcoming && product.images.length > 0 && product.category.startsWith(`${audience} /`)
+        product.category.startsWith(`${audience} /`) && (!product.upcoming || featuredPreviews.includes(product.slug))
       );
       if (!products.length) return null;
       return <section key={slug} className={styles.editorial} aria-labelledby={slug}>

@@ -25,7 +25,7 @@ Reference: https://supabase.com/docs/guides/auth/passwords
 
 ## Catalog and commerce
 
-Edit `data/apparel.ts` for the eight-product catalog, AED prices, colour-to-photo mappings and confirmed S–XL size range. `data/product-images.json` contains the exact filenames of 129 photos in the public Supabase `store images` bucket. Preserve filename casing and spaces. After uploading additional photography, add the filenames to this manifest and update the product colour mappings.
+Edit `data/apparel.ts` for the apparel catalog, AED prices, colour-to-photo mappings and confirmed S–XL size range. `data/product-images.json` contains the exact filenames of 129 photos in the public Supabase `store images` bucket. Preserve filename casing and spaces. After uploading additional photography, add the filenames to this manifest and update the product colour mappings.
 
 Galleries support thumbnails and previous/next navigation. Colour selection switches to the corresponding photograph. Product photos are precompressed WebP assets in `public/images/catalog`, mapped by `data/optimized-images.json`. Next.js serves responsive sizes from these local assets, including small gallery thumbnails; shoppers do not download the original Supabase PNGs. The supplied local logo and campaign photograph are retained. Saved bags reconcile prices and variants against the current catalog.
 
