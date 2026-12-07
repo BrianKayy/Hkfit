@@ -17,7 +17,7 @@
   {"slug": "h005-headband", "name": "H005 Headband", "category": "Accessories", "colors": [], "sizes": [], "images": []},
   {"slug": "h006-gloves", "name": "H006 Gloves", "category": "Accessories", "colors": ["Light blue", "Black", "Blue", "Pink"], "sizes": [], "images": []},
   {"slug": "h007-socks", "name": "H007 Socks", "category": "Accessories", "colors": ["Pink", "Brown", "Black", "Grey"], "sizes": [], "images": []},
-  {"slug": "h008-socks", "name": "H008 Socks", "category": "Accessories", "colors": ["Blue", "Dark grey", "Pink", "Light grey", "Black"], "sizes": [], "images": []},
+  {"slug": "h008-socks", "name": "Women Yoga socks", "category": "Accessories", "colors": ["Blue", "Dark grey", "Pink", "Light grey", "Black"], "sizes": [], "images": []},
   {"slug": "h009-shorts", "name": "H009 Shorts", "category": "Men / Bottoms", "colors": ["Black", "Khaki", "Navy", "Coffee"], "sizes": ["L", "XL", "2XL", "3XL"], "images": []},
   {"slug": "6162-t-shirt", "name": "6162 T-Shirt", "category": "Men / Tops", "colors": ["Blue", "Grey", "Black", "Apricot"], "sizes": ["M", "L", "XL", "2XL", "3XL"], "images": []},
   {"slug": "3181-jacket", "name": "3181 Jacket", "category": "Men / Tops", "colors": ["Black", "Grey", "Green", "Khaki"], "sizes": ["M", "L", "XL", "2XL"], "images": []},

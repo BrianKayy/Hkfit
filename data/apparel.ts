@@ -87,7 +87,7 @@ export const apparelProducts: ApparelProduct[] = [
     price: null,
     label: "Preview",
     description: piece.name.startsWith("H005 ") ? "Headband preview. Ten colours are planned." : "Part of the upcoming HKFitness collection.",
-    includes: ['Pants', 'Leggings', 'Shorts', 'Gloves', 'Socks'].includes(piece.name.split(" ").slice(1).join(" "))
+    includes: /-(pants|leggings|shorts|gloves|socks)$/.test(piece.slug)
       ? "One pair, sold separately." : "One piece, sold separately.",
     colors: piece.colors.map(label => ({ label, value: palette[label] })),
   })),
