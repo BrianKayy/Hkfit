@@ -17,8 +17,6 @@ const collections = [
 ];
 
 export default function Home() {
-  const previews = apparelProducts.filter(product => product.upcoming);
-  const firstLook = previews.filter(product => ["x03-jacket", "x03-sports-bra", "x03-leggings"].includes(product.slug));
   return <main className={styles.store}>
     <section className={styles.campaign} aria-labelledby="campaign-title">
       <div className={styles.photograph}>
@@ -54,17 +52,6 @@ export default function Home() {
         </div>
       </section>;
     })}
-    <section className={styles.preview} aria-labelledby="preview-title">
-      <div><p className={styles.kicker}>Collection preview</p><h2 id="preview-title">The X03 <br />separates</h2>
-        <p>One colour palette. Three pieces to choose individually.</p>
-        <Link className={styles.secondary} href="/collections/upcoming">Explore all {previews.length} previews <ArrowIcon /></Link>
-      </div>
-      <div>{firstLook.map(product => <Link className={styles.line} key={product.slug} href={`/apparel/${product.slug}`}>
-        <div><h3>{product.name}</h3><small>{product.sizes.join(" / ")}</small></div>
-        <div className={styles.swatches} aria-label={product.colors.map(c => c.label).join(", ")}>{product.colors.map(c => <i key={c.label} style={{backgroundColor: c.value}} />)}</div>
-        <ArrowIcon />
-      </Link>)}</div>
-    </section>
     <aside className={styles.delivery}><span>UAE delivery within 3 days</span><Link href="/contact">Delivery enquiries <ArrowIcon /></Link></aside>
   </main>;
 }
