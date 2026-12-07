@@ -5,15 +5,10 @@
 .navigation { position: absolute; bottom: 20px; left: 20px; display: flex; gap: 5px; }
 .navigation button { width: 42px; height: 42px; border: 0; background: #fffffff0; color: #161713; }
 .navigation button:hover { background: #161713; color: white; }
-.thumbnails { display: grid; grid-template-columns: repeat(auto-fill,minmax(70px,1fr)); gap: 10px; margin-top: 14px; }
-.thumbnails button { position: relative; aspect-ratio: 4/5; padding: 0; border: 1px solid transparent; background: #eeede9; overflow: hidden; }
+.gallery:has(.thumbnails) { display: grid; grid-template-columns: clamp(46px, 7vw, 68px) minmax(0,1fr); gap: clamp(8px, 1vw, 14px); }
+.gallery:has(.thumbnails) .primary { grid-column: 2; grid-row: 1; }
+.thumbnails { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; min-height: 0; contain: size; gap: 8px; padding: 3px; overflow-y: auto; scrollbar-width: thin; }
+.thumbnails button { position: relative; flex: none; width: 100%; aspect-ratio: 4/5; padding: 0; border: 1px solid transparent; background: #eeede9; overflow: hidden; }
 .thumbnails img { object-fit: cover; }
 .thumbnails button[aria-pressed="true"] { outline: 2px solid #24251f; outline-offset: 2px; }
 .thumbnails button:hover { border-color: #777; }
-@media(max-width:600px) { .thumbnails { display: flex; overflow-x: auto; padding: 3px; margin-inline: -3px; } .thumbnails button { width: 65px; flex-shrink: 0; } }
-@media(min-width:861px) {
-  .gallery:has(.thumbnails) { display: grid; grid-template-columns: 68px minmax(0,1fr); gap: 14px; align-items: start; }
-  .gallery:has(.thumbnails) .primary { grid-column: 2; grid-row: 1; }
-  .thumbnails { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; margin: 0; padding: 3px; gap: 12px; max-height: min(65vw, 760px); overflow-y: auto; scrollbar-width: thin; }
-  .thumbnails button { flex: 0 0 auto; width: 100%; }
-}

@@ -3,28 +3,22 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { ApparelProduct } from "@/data/apparel";
 import ProductGallery from "./ProductGallery";
 import AddToCartButton from "./AddToCartButton";
 import styles from "./ProductDetail.module.css";
 
 export default function ProductDetail({ product }: { product: ApparelProduct }) {
-  const [imageIndex, setImageIndex] = useState(0);
   const [color, setColor] = useState(product.colors[0]?.label ?? "");
   const [size, setSize] = useState("");
   const [sizeError, setSizeError] = useState(false);
   const selectedColor = product.colors.find(c => c.label === color);
   const canAdd = Boolean(color && size);
 
-  function chooseColor(label: string) {
-    setColor(label);
-    const image = product.colors.find(c => c.label === label)?.image;
-    const index = image ? product.images.indexOf(image) : -1;
-    if (index >= 0) setImageIndex(index);
-  }
-
   return <section className={styles.product}>
-    <ProductGallery product={product} selectedImage={imageIndex} onSelect={setImageIndex} />
+    <ProductGallery key={color} name={color ? `${product.name} in ${color}` : product.name}
+      images={selectedColor ? selectedColor.images ?? [] : product.images} />
     <div className={styles.details}>
       <p className="eyebrow">{product.category} / The new collection</p>
       <h1>{product.name}</h1>
@@ -33,8 +27,9 @@ export default function ProductDetail({ product }: { product: ApparelProduct }) 
       <fieldset className={styles.fieldset}>
         <legend>Colour <span>{color || "Details coming soon"}</span></legend>
         <div className={styles.colors}>
-          {product.colors.map(c => <button key={c.label} type="button" aria-label={`Select ${c.label}`} aria-pressed={color === c.label} onClick={() => chooseColor(c.label)}>
-            <i style={{ backgroundColor: c.value }} /><span>{c.label}</span>
+          {product.colors.map(c => <button key={c.label} type="button" aria-label={`Select ${c.label}`} aria-pressed={color === c.label} onClick={() => setColor(c.label)}>
+            {c.image ? <Image src={c.image} alt="" width={52} height={65} sizes="52px" /> : <i style={{ backgroundColor: c.value }} />}
+            <span>{c.label}</span>
           </button>)}
         </div>
         {!product.colors.length && <p className={styles.notice}>Colour options will be added with the product photography.</p>}

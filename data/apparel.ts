@@ -2,7 +2,7 @@ import upcomingProducts from "./upcoming-products.json";
 import imageFiles from "./product-images.json";
 import optimizedImages from "./optimized-images.json";
 
-export type ProductColor = { label: string; value: string; image?: string };
+export type ProductColor = { label: string; value: string; image?: string; images?: string[] };
 export type ApparelProduct = {
   slug: string;
   name: string;
@@ -32,8 +32,9 @@ const palette: Record<string, string> = {
   Black: "#171817", White: "#f7f7f2", Cream: "#e7e0ce", Grey: "#8c8c88",
   Charcoal: "#4c4e4c", Burgundy: "#682f40", Pink: "#d994aa", Purple: "#a394b6",
   "Deep purple": "#574463", "Sky blue": "#b7d7de", Green: "#707e65", Navy: "#263747", Sand: "#c5b499", Teal: "#356473", Brown: "#685047",
+  Cranberry: "#91283f", "Petrol blue": "#24495f", Taupe: "#857661", "Dusty rose": "#c78f88",
 };
-type ColorSpec = [label: string, filenameMatch: string];
+type ColorSpec = [label: string, ...filenameMatches: string[]];
 
 function product(folder: Folder, slug: string, name: string, category: string,
   description: string, includes: string, colorSpecs: ColorSpec[], cover?: string): ApparelProduct {
@@ -47,13 +48,23 @@ function product(folder: Folder, slug: string, name: string, category: string,
     slug, name, price: null, upcoming: false, category, label: "The new collection", description, includes,
     sizes: ["S", "M", "L", "XL"],
     images: files.map(file => imageUrl(folder, file)),
-    colors: colorSpecs.map(([label, match]) => ({
-      label, value: palette[label] ?? "#888",
-      image: files.find(file => file.includes(match)) ? imageUrl(folder, files.find(file => file.includes(match))!) : undefined,
-    })),
+    colors: colorSpecs.map(([label, ...matches]) => {
+      const views = files.filter(file => matches.some(prefix => file.startsWith(prefix)));
+      const representative = views.find(file => file === cover)
+        ?? views.find(file => /\(AI Fashion Models\)\.(jpg|png)$/i.test(file))
+        ?? views[0];
+      const images = representative
+        ? [representative, ...views.filter(file => file !== representative)].map(file => imageUrl(folder, file))
+        : [];
+      return { label, value: palette[label] ?? "#888", image: images[0], images };
+    }),
   };
 }
-const womenColors: ColorSpec[] = [["Black", "BLACK"], ["Burgundy", "BURG"], ["Charcoal", "DEEP GREY"], ["Grey", "GREY SET"], ["Pink", "PINK"]];
+const womenColors: ColorSpec[] = [
+  ["Black", "BLACK SET"], ["Burgundy", "BURGONDY SET"], ["Cranberry", "BURGUNDY SET"],
+  ["Charcoal", "DARK GREY SET"], ["Petrol blue", "DEEP GREY SET"], ["Grey", "GREY SET"],
+  ["Taupe", "GREEEY SET"], ["Pink", "PINK SET"], ["Dusty rose", "PINKA SET"],
+];
 
 export const apparelProducts: ApparelProduct[] = [
   product("Leggings-normal", "Women’s 3 Set Seamless Active Wear", "Women’s 3 Set Seamless Active Wear", "Women / Sets",
@@ -62,14 +73,14 @@ export const apparelProducts: ApparelProduct[] = [
   product("leggings-flared-high-waist", "womens-high-waisted-v-flare-leggings", "High-Waist Flared Leggings", "Women / Bottoms",
     "A high-rise silhouette with a flared leg. Wear with your favourite essentials for a balanced, understated look.",
     "One pair of high-waist flared leggings.",
-    [["Black","BLACK"],["Green","GREEN"],["Sky blue","SKY BLUE"],["White","WHITE"]], "FLARRED BLACK (AI Fashion Models).jpg"),
+    [["Black","FLARRED BLACK"],["Green","FLARRED GREEN"],["Sky blue","FLARRED SKY BLUE"],["White","FLARRED WHITE"]], "FLARRED BLACK (AI Fashion Models).jpg"),
   product("Men-pants", "flex-mens-dry-fit-fitness-trousers", "Everyday Pants", "Men / Bottoms",
     "An easy foundation for a considered wardrobe. A clean silhouette that pairs effortlessly with the collection.",
-    "One pair of pants.", [["Black","04.39.00.jpeg"],["Charcoal","04.39.00 (1)"],["Grey","04.39.00 (2)"]], "WhatsApp Image 2026-09-27 at 04.39.00.jpeg"),
+    "One pair of pants.", [["Black","WhatsApp Image 2026-09-27 at 04.39.00.jpeg"],["Charcoal","WhatsApp Image 2026-09-27 at 04.39.00 (1)"],["Grey","WhatsApp Image 2026-09-27 at 04.39.00 (2)", "WhatsApp Image 2026-09-27 at 04.39.00 (3)"]], "WhatsApp Image 2026-09-27 at 04.39.00.jpeg"),
   product("Men-set-zipper", "mens-lightweight-two-piece-athletic-set", "Zip-Up Set", "Men / Sets",
     "A coordinated look with a zip-up top and matching bottoms. Wear together for a complete silhouette, or style each piece separately.",
     "One matching set: zip-up top and bottoms.",
-    [["Black","BLACK"],["Grey","GREY"],["Navy","NAVY"],["Sand","SAND"]], "MEN SET BLACK LOGO  (AI Fashion Models).jpg"),
+    [["Black","MEN SET BLACK"],["Grey","MEN SET GREY"],["Navy","MEN SET NAVY"],["Sand","MEN SET SAND"]], "MEN SET BLACK LOGO  (AI Fashion Models).jpg"),
   ...upcomingProducts.map(piece => ({
     ...piece,
     upcoming: true,
