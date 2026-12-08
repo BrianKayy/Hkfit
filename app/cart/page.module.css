@@ -1,4 +1,8 @@
 .page { min-height:70vh; background:#fff; color:#090909; }
+.gift { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px 32px; padding:24px clamp(20px,6vw,96px); background:#f8f6f1; color:#25201d; border-bottom:1px solid #e6e1d8; scroll-margin-top:100px; }
+.gift h2 { margin:0; font-family:var(--font-bodoni),Georgia,serif; font-size:clamp(23px,3vw,34px); font-weight:500; line-height:1.2; }
+.gift p { margin:7px 0 0; max-width:62ch; font-size:14px; line-height:1.5; }
+.gift a { display:inline-flex; align-items:center; gap:9px; padding:8px 0; font-size:14px; text-decoration:underline; text-underline-offset:4px; }
 .hero { display:flex; min-height:340px; align-items:flex-end; justify-content:space-between; gap:50px; padding:clamp(75px,9vw,130px) clamp(20px,6vw,96px) 52px; background:linear-gradient(118deg,#f7f7f6 0 75%,#edf1ff 75%); border-bottom:1px solid #e7e7e7; }
 .hero>div>p { margin:0 0 18px; color:#736a53; font-size:9px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
 .hero h1 { margin:0; font-size:clamp(58px,7.4vw,108px); font-weight:700; line-height:.78; letter-spacing: -.025em; text-transform:uppercase; }

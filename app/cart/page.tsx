@@ -31,6 +31,18 @@ export default function CartPage() {
     setStatus("Your cart has been cleared.");
   }
 
+  const welcomeGift = (
+    <section id="first-order-gift" className={styles.gift} aria-labelledby="gift-title">
+      <div>
+        <h2 id="gift-title">A free gift with your first order</h2>
+        <p>Placing your first HKFitness order? Our customer care team can confirm your gift when you order.</p>
+      </div>
+      <a href="mailto:hello@hkfitness.com?subject=First%20order%20gift%20enquiry">
+        Ask about my gift <ArrowIcon />
+      </a>
+    </section>
+  );
+
   if (!ready) {
     return (
       <main className={styles.page}>
@@ -38,6 +50,7 @@ export default function CartPage() {
           <p>Cart / HkFitness</p>
           <h1>Loading your<br /><em>selection.</em></h1>
         </section>
+        {welcomeGift}
         <div className={styles.loading} aria-label="Loading shopping cart" />
       </main>
     );
@@ -55,6 +68,7 @@ export default function CartPage() {
           <p>{count === 1 ? "Item" : "Items"}<br />in your bag</p>
         </div>
       </section>
+      {welcomeGift}
 
       <p className={styles.srStatus} role="status" aria-live="polite">{status}</p>
 
