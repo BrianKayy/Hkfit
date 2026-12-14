@@ -15,6 +15,8 @@ export type ApparelProduct = {
   colors: ProductColor[];
   sizes: string[];
   images: string[];
+  pieces?: { slug: string; name: string }[];
+  setSlug?: string;
 };
 
 export const STORAGE_BASE = "https://pwipbjkeudawdteblpbt.supabase.co/storage/v1/object/public/store%20images";
@@ -66,6 +68,27 @@ const womenColors: ColorSpec[] = [
   ["Taupe", "GREEEY SET"], ["Pink", "PINK SET"], ["Dusty rose", "PINKA SET"],
 ];
 
+const setPrices: Record<string, string | null> = {
+  x03: null, h001: null, a236: null, h003: null, h11: null, "3181": null,
+};
+
+const completeSets: ApparelProduct[] = Object.entries(setPrices).map(([style, price]) => {
+  const pieces = upcomingProducts.filter(piece => piece.slug.startsWith(style + "-"));
+  const first = pieces[0];
+  const included = pieces.map(piece => piece.name.slice(style.length + 1).toLowerCase());
+  const contents = new Intl.ListFormat("en", { type: "conjunction" }).format(included);
+  return {
+    slug: style + "-complete-set", name: style.toUpperCase() + " Complete Set",
+    category: first.category.split(" / ")[0] + " / Sets", price, upcoming: price === null,
+    label: "Complete set", description: "The matching " + contents + " in one set.",
+    includes: "One of each: " + contents + ".",
+    colors: first.colors.filter(color => pieces.every(p => p.colors.includes(color)))
+      .map(label => ({ label, value: palette[label] })),
+    sizes: first.sizes.filter(size => pieces.every(p => p.sizes.includes(size))),
+    images: [], pieces: pieces.map(({ slug, name }) => ({ slug, name })),
+  };
+});
+
 export const apparelProducts: ApparelProduct[] = [
   product("Leggings-normal", "Women’s 3 Set Seamless Active Wear", "Women’s 3 Set Seamless Active Wear", "Women / Sets",
     "A coordinated three-piece seamless activewear set for your everyday rotation. Wear together or style each piece your way.",
@@ -83,6 +106,7 @@ export const apparelProducts: ApparelProduct[] = [
     [["Black","MEN SET BLACK"],["Grey","MEN SET GREY"],["Navy","MEN SET NAVY"],["Sand","MEN SET SAND"]], "MEN SET BLACK LOGO  (AI Fashion Models).jpg"),
   ...upcomingProducts.map(piece => ({
     ...piece,
+    setSlug: completeSets.find(set => set.pieces?.some(p => p.slug === piece.slug))?.slug,
     upcoming: true,
     price: null,
     label: "Preview",
@@ -91,6 +115,7 @@ export const apparelProducts: ApparelProduct[] = [
       ? "One pair, sold separately." : "One piece, sold separately.",
     colors: piece.colors.map(label => ({ label, value: palette[label] })),
   })),
+  ...completeSets,
 ];
 export function getApparelProduct(slug: string) {
   // Requests may contain an encoded segment while static params use the catalog text.

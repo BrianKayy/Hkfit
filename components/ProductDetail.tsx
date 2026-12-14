@@ -24,6 +24,10 @@ export default function ProductDetail({ product }: { product: ApparelProduct }) 
       <h1>{product.name}</h1>
       {(product.price || product.upcoming) && <p className={styles.price}>{product.price ?? "Price coming soon"}</p>}
       <p className={styles.description}>{product.description}</p>
+      {product.setSlug && <Link className={styles.setLink} href={`/apparel/${product.setSlug}`}>Shop the complete set <ArrowIcon /></Link>}
+      {product.pieces && <div className={styles.pieces}><p>Shop the pieces individually</p>
+        {product.pieces.map(piece => <Link key={piece.slug} href={`/apparel/${piece.slug}`}>{piece.name}</Link>)}
+      </div>}
       <fieldset className={styles.fieldset}>
         <legend>Colour <span>{color || "Details coming soon"}</span></legend>
         <div className={styles.colors}>
@@ -40,7 +44,8 @@ export default function ProductDetail({ product }: { product: ApparelProduct }) 
       </fieldset>}
       {sizeError && <p className={styles.notice} id="size-error" role="alert">Please select a size above.</p>}
       <div className={styles.purchase}>
-        {product.upcoming ? <p>Coming soon</p> : canAdd ? <AddToCartButton item={{ slug: product.slug, name: product.name, price: product.price, image: selectedColor?.image ?? product.images[0] ?? "", color, size }} /> : <button type="button" disabled={!color} onClick={() => setSizeError(true)}>{color ? "Select a size" : "Coming soon"}<span>+</span></button>}
+        {product.pieces && !product.price ? <a className={styles.setLink} href={`mailto:hello@hkfitness.com?subject=${encodeURIComponent(product.name + " price enquiry")}&body=${encodeURIComponent([product.name, color, size].filter(Boolean).join(" / "))}`}>Enquire about the set price <ArrowIcon /></a>
+          : product.upcoming ? <p>Coming soon</p> : canAdd ? <AddToCartButton item={{ slug: product.slug, name: product.name, price: product.price, image: selectedColor?.image ?? product.images[0] ?? "", color, size }} /> : <button type="button" disabled={!color} onClick={() => setSizeError(true)}>{color ? "Select a size" : "Coming soon"}<span>+</span></button>}
       </div>
       <p className={styles.help}>Unsure about your fit? <Link href="/contact">Ask us <ArrowIcon /></Link></p>
       <div className={styles.accordions}>

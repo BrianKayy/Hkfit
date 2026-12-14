@@ -29,3 +29,6 @@
 .accordions details[open] summary>span { transform: rotate(45deg); }
 .accordions p { font-size: 11px; color: #73746c; line-height: 1.9; margin: 0 0 20px; }
 @media(max-width:860px) { .product { grid-template-columns: 1fr; gap: 30px; } .details { position: static; max-width: none; } .details h1 { font-size: 36px; } }
+.setLink, .pieces a { display:inline-flex; align-items:center; gap:10px; padding:10px 0; text-decoration:underline; text-underline-offset:4px; font-size:14px; }
+.pieces p { margin:20px 0 0; font-weight:600; font-size:12px; }
+.pieces a { margin-right:16px; }

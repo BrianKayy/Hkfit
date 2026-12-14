@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ArrowIcon from "@/components/ArrowIcon";
 import ApparelProductCard from "@/components/ApparelProductCard";
+import StoreReviews from "@/components/StoreReviews";
 import { apparelProducts } from "@/data/apparel";
 import styles from "./page.module.css";
 
@@ -52,6 +53,7 @@ export default function Home() {
         </div>
       </section>;
     })}
+    <StoreReviews />
     <aside className={styles.delivery}><span>UAE delivery within 3 days</span><Link href="/contact">Delivery enquiries <ArrowIcon /></Link></aside>
   </main>;
 }
