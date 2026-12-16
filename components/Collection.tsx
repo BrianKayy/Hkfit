@@ -4,13 +4,15 @@ import { useState } from "react";
 import Link from "next/link";
 import ApparelProductCard from "./ApparelProductCard";
 import { apparelProducts } from "@/data/apparel";
+import { listedProduct, useListings } from "./CatalogProvider";
 import styles from "@/app/apparel/page.module.css";
 
 export default function Collection({ collection, initialCategory = "All" }: { collection: string; initialCategory?: string }) {
   const [category, setCategory] = useState(initialCategory);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("featured");
-  const products = apparelProducts.filter(p =>
+  const listings = useListings();
+  const products = apparelProducts.map(p => listedProduct(p, listings[p.slug])).filter(p =>
     (collection === "All" || p.category.startsWith(collection)) &&
     (initialCategory === "All" || p.category.endsWith(initialCategory)) &&
     (category === "All" || p.category.endsWith(category)) &&

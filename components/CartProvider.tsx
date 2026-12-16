@@ -1,5 +1,6 @@
 "use client";
 
+import { useListings } from "./CatalogProvider";
 import { getApparelProduct } from "@/data/apparel";
 
 import {
@@ -163,7 +164,13 @@ export function formatCartMoney(amountMinor: number, currency: CartCurrency) {
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, dispatch] = useReducer(cartReducer, []);
+  const listings = useListings();
+  const [storedItems, dispatch] = useReducer(cartReducer, []);
+  const items = useMemo(() => storedItems.flatMap(item => {
+    const listing = listings[item.slug];
+    if (!listing) return [item];
+    return listing.sold_out ? [] : [{ ...item, unitPriceMinor: listing.price_minor ?? 0 }];
+  }), [storedItems, listings]);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {

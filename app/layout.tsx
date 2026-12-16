@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { CartProvider } from "@/components/CartProvider";
+import { CatalogProvider } from "@/components/CatalogProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SITE_URL, jsonLd } from "@/lib/seo";
@@ -41,11 +42,11 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${bodoni.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ "@context": "https://schema.org", "@graph": [{ "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "HKFitness", url: SITE_URL, logo: `${SITE_URL}/images/hk-logo.jpeg`, slogan: "Performance in every thread" }, { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "HKFitness", url: SITE_URL, publisher: { "@id": `${SITE_URL}/#organization` } }] }) }} />
-        <CartProvider>
+        <CatalogProvider><CartProvider>
           <Navbar />
           {children}
           <Footer />
-        </CartProvider>
+        </CartProvider></CatalogProvider>
       </body>
     </html>
   );

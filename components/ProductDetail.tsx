@@ -7,9 +7,12 @@ import Image from "next/image";
 import type { ApparelProduct } from "@/data/apparel";
 import ProductGallery from "./ProductGallery";
 import AddToCartButton from "./AddToCartButton";
+import { listedProduct, useListings } from "./CatalogProvider";
 import styles from "./ProductDetail.module.css";
 
-export default function ProductDetail({ product }: { product: ApparelProduct }) {
+export default function ProductDetail({ product: base }: { product: ApparelProduct }) {
+  const listing = useListings()[base.slug];
+  const product = listedProduct(base, listing);
   const [color, setColor] = useState(product.colors[0]?.label ?? "");
   const [size, setSize] = useState("");
   const [sizeError, setSizeError] = useState(false);
@@ -44,7 +47,7 @@ export default function ProductDetail({ product }: { product: ApparelProduct }) 
       </fieldset>}
       {sizeError && <p className={styles.notice} id="size-error" role="alert">Please select a size above.</p>}
       <div className={styles.purchase}>
-        {product.pieces && !product.price ? <a className={styles.setLink} href={`mailto:hello@hkfitness.com?subject=${encodeURIComponent(product.name + " price enquiry")}&body=${encodeURIComponent([product.name, color, size].filter(Boolean).join(" / "))}`}>Enquire about the set price <ArrowIcon /></a>
+        {listing?.sold_out ? <p>Sold out</p> : product.pieces && !product.price ? <a className={styles.setLink} href={`mailto:hello@hkfitness.com?subject=${encodeURIComponent(product.name + " price enquiry")}&body=${encodeURIComponent([product.name, color, size].filter(Boolean).join(" / "))}`}>Enquire about the set price <ArrowIcon /></a>
           : product.upcoming ? <p>Coming soon</p> : canAdd ? <AddToCartButton item={{ slug: product.slug, name: product.name, price: product.price, image: selectedColor?.image ?? product.images[0] ?? "", color, size }} /> : <button type="button" disabled={!color} onClick={() => setSizeError(true)}>{color ? "Select a size" : "Coming soon"}<span>+</span></button>}
       </div>
       <p className={styles.help}>Unsure about your fit? <Link href="/contact">Ask us <ArrowIcon /></Link></p>

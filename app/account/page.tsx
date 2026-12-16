@@ -38,6 +38,16 @@ export default function AccountPage() {
     return () => subscription?.unsubscribe();
   }, []);
 
+  const [staffId, setStaffId] = useState<string | null>(null);
+  const userId = user?.id;
+  useEffect(() => {
+    let active = true;
+    if (userId) void supabase?.rpc("hk_is_staff").then(({ data }) => {
+      if (active) setStaffId(data === true ? userId : null);
+    });
+    return () => { active = false; };
+  }, [userId]);
+
   function changeMode(next: Mode) {
     setMode(next);
     setMessage("");
@@ -134,6 +144,7 @@ export default function AccountPage() {
           <div><dt>Password</dt><dd><span aria-label="Password hidden">••••••••</span> <button onClick={() => changeMode("update")}>Change password</button></dd></div>
         </dl>
         <div className={styles.accountLinks}>
+          {userId && staffId === userId && <Link href="/admin">Store dashboard <ArrowIcon /></Link>}
           <Link href="/#reviews">Write a store review <ArrowIcon /></Link>
           <Link href="/cart">View your shopping bag <ArrowIcon /></Link>
           <Link href="/apparel">Explore the collection <ArrowIcon /></Link>

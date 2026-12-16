@@ -1,0 +1,10 @@
+.page { max-width:950px; margin:auto; padding:64px 5vw; min-height:60vh }
+.page h1 { font-size:clamp(38px,6vw,72px); margin:24px 0 }
+.page section { padding:24px 0; border-top:1px solid #ccc4b8 }
+.page dl { display:flex; flex-wrap:wrap; gap:32px }
+.page dd { margin:4px 0; font-size:28px }
+.page form,.page label { display:grid; gap:8px }
+.page label,.page p { max-width:480px; margin:12px 0; font-size:14px }
+.page input,.page select,.page button { font:inherit; padding:12px; border:1px solid #aaa293 }
+.page button { justify-self:start; background:#39252a; color:white }
+.page a { text-decoration:underline }
