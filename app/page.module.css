@@ -22,22 +22,6 @@
 }
 .heroPhoto { object-fit: cover; object-position: center 25%; opacity: 1; }
 .heroPhoto[aria-hidden="true"] { opacity: 0; }
-.playback {
-  position: absolute;
-  z-index: 1;
-  right: 16px;
-  top: 16px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  color: white;
-  background: #171411b8;
-  border: 1px solid #ffffff80;
-  border-radius: 50%;
-  cursor: pointer;
-}
-.playback:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 .campaign::before {
   content: "";
   position: absolute;
