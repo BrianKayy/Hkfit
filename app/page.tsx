@@ -1,4 +1,4 @@
-import Image from "next/image";
+import HeroPhotos from "@/components/HeroPhotos";
 import Link from "next/link";
 import ArrowIcon from "@/components/ArrowIcon";
 import ApparelProductCard from "@/components/ApparelProductCard";
@@ -20,9 +20,7 @@ const collections = [
 export default function Home() {
   return <main className={styles.store}>
     <section className={styles.campaign} aria-labelledby="campaign-title">
-      <div className={styles.photograph}>
-        <Image src="/images/hk-headband-campaign.webp" fill sizes="(max-width: 700px) 100vw, 82vw" preload alt="Two athletes in a gym, one in a burgundy set and the other in a teal shirt, charcoal shorts and a white HK headband" />
-      </div>
+      <HeroPhotos />
       <div className={styles.cover}>
         <h1 id="campaign-title">
           <span className={styles.word}>Performance</span>{" "}
