@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { apparelProducts } from "@/data/apparel";
 import { supabase } from "@/lib/supabase-browser";
@@ -13,15 +14,20 @@ type Stock = { slug: string; price_minor: number | null; units: number | null; r
 type Summary = { days?: TrendDay[]; inventory: Stock[]; registrations: number; reviews: number; rating: number | null };
 
 export default function AdminPage() {
+  const router = useRouter();
   const [session, setSession] = useState<string | null>(null);
   useEffect(() => {
-    const listener = supabase?.auth.onAuthStateChange((_, value) => setSession(value?.user.id ?? null));
+    const listener = supabase?.auth.onAuthStateChange((_, value) => {
+      setSession(value?.user.id ?? null);
+      if (!value) router.replace("/account");
+    });
     return () => listener?.data.subscription.unsubscribe();
-  }, []);
-  return session ? <Workspace key={session} /> : <main className={styles.page}><Link href="/account">Sign in to your account</Link></main>;
+  }, [router]);
+  return session ? <Workspace key={session} /> : null;
 }
 
 function Workspace() {
+  const router = useRouter();
   const [data, setData] = useState<Summary | null>(null);
   const [slug, setSlug] = useState(apparelProducts[0].slug);
   const [message, setMessage] = useState("");
@@ -34,12 +40,13 @@ function Workspace() {
       if (!active) return;
       if (!result || result.error) {
         setData(null);
-        setMessage(result?.error?.code === "42501" ? "Staff access required." : "Unable to load the dashboard.");
+        if (result?.error?.code === "42501") router.replace("/account");
+        else setMessage("Unable to load the dashboard.");
       } else setData(result.data);
     }
     void load();
     return () => { active = false; };
-  }, [reload]);
+  }, [reload, router]);
 
   const item = data?.inventory.find(row => row.slug === slug);
   async function save(event: FormEvent<HTMLFormElement>) {
@@ -90,3 +97,4 @@ function Workspace() {
       </div>
     </section></main>;
 }
+
