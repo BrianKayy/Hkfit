@@ -1,10 +1,21 @@
-.page { max-width:950px; margin:auto; padding:64px 5vw; min-height:60vh }
-.page h1 { font-size:clamp(38px,6vw,72px); margin:24px 0 }
-.page section { padding:24px 0; border-top:1px solid #ccc4b8 }
-.page dl { display:flex; flex-wrap:wrap; gap:32px }
-.page dd { margin:4px 0; font-size:28px }
-.page form,.page label { display:grid; gap:8px }
-.page label,.page p { max-width:480px; margin:12px 0; font-size:14px }
-.page input,.page select,.page button { font:inherit; padding:12px; border:1px solid #aaa293 }
-.page button { justify-self:start; background:#39252a; color:white }
-.page a { text-decoration:underline }
+.page { max-width: 1240px; min-height: 65vh; margin: auto; padding: clamp(32px,5vw,76px) 5vw; }
+.header a,.page > a { font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.header h1 { font-size: clamp(44px,6vw,82px); line-height: 1.05; letter-spacing: -.055em; margin: 26px 0 36px; }
+.performance { background: #222b24; color: #f6f3e9; padding: clamp(20px,3vw,40px); }
+.page h2 { font-size: clamp(30px,3vw,44px); letter-spacing: -.04em; line-height: 1.2; }
+.sectionHead,.axis { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.sectionHead span,.axis { font-size: 12px; color: #d0d4c8; }
+.charts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px; margin-top: 32px; }
+.metric { border-top: 1px solid #576056; padding-top: 16px; }
+.metric h3 { font-size: 14px; }
+.metric strong { font-size: 38px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.metric svg { width: 100%; display: block; margin-top: 12px; }
+.empty { aspect-ratio: 300 / 82; display: grid; align-content: center; color: #d0d4c8; font-size: 13px; margin-top: 12px; }
+.inventory { border-block: 1px solid var(--border); margin-top: 40px; padding: 36px 0; display: grid; grid-template-columns: 1fr 1.8fr; gap: 32px; }
+.inventory p { font-size: 13px; line-height: 1.65; margin: 10px 0; color: #585b51; }
+.inventory label { display: grid; gap: 8px; font-size: 13px; font-weight: 500; margin-bottom: 20px; }
+.inventory input,.inventory select { width: 100%; min-width: 0; padding: 12px; border: 1px solid #bdbbb0; background: #fffdf8; color: #272d26; font-size: 16px; }
+.inventory fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.inventory button { background: #28362c; color: white; padding: 14px 25px; margin-top: 8px; }
+.inventory button:hover { background: #405244; }
+@media(max-width:700px) { .charts,.inventory { grid-template-columns: 1fr; } .charts { gap: 24px; } .metric svg { max-height: 95px; } .sectionHead { flex-wrap: wrap; } }
