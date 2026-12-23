@@ -111,13 +111,13 @@ function readStoredCart() {
       .flatMap((item) => {
         const product = getApparelProduct(item.slug);
         const color = product?.colors.find((candidate) => candidate.label === item.color);
-        if (!product || product.upcoming || !color || typeof item.size !== "string" || !item.size) return [];
+        if (!product || (product.colors.length && !color)) return [];
         return [{
           ...item,
           name: product.name,
           unitPriceMinor: product.price ? parsePriceToMinor(product.price) : 0,
           currency: "AED" as const,
-          image: color.image ?? product.images[0] ?? "",
+          image: color?.image ?? product.images[0] ?? "",
           quantity: clampQuantity(item.quantity),
         }];
       });
@@ -169,8 +169,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const items = useMemo(() => storedItems.flatMap(item => {
     const listing = listings[item.slug];
     const sizes = listing?.sizes ?? getApparelProduct(item.slug)?.sizes;
-    if (!item.size || !sizes?.includes(item.size)) return [];
-    if (!listing) return [item];
+    if (listing?.sizes?.length === 0 || (sizes?.length && !sizes.includes(item.size ?? ""))) return [];
+    if (!listing?.price_minor) return [];
     return listing.sold_out ? [] : [{ ...item, unitPriceMinor: listing.price_minor ?? 0 }];
   }), [storedItems, listings]);
   const [ready, setReady] = useState(false);

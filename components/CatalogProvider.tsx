@@ -27,5 +27,5 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
 
 export function listedProduct(p: ApparelProduct, listing?: Listing) {
   if (!listing) return p;
-  return { ...p, sizes: listing.sizes ?? p.sizes, price: listing.price_minor === null ? null : "AED " + (listing.price_minor / 100).toFixed(2) };
+  return { ...p, upcoming: p.upcoming && !listing.price_minor, sizes: listing.sizes ?? p.sizes, price: listing.price_minor === null ? null : "AED " + (listing.price_minor / 100).toFixed(2) };
 }

@@ -20,7 +20,7 @@ export default function ProductDetail({ product: base }: { product: ApparelProdu
   const [sizeError, setSizeError] = useState(false);
   const selectedColor = product.colors.find(c => c.label === color);
   const size = product.sizes.includes(chosenSize) ? chosenSize : "";
-  const canAdd = Boolean(color && size);
+  const canAdd = (!product.colors.length || Boolean(color)) && (!product.sizes.length || Boolean(size));
 
   return <section className={styles.product}>
     <ProductGallery key={color} name={color ? `${product.name} in ${color}` : product.name}
@@ -51,8 +51,8 @@ export default function ProductDetail({ product: base }: { product: ApparelProdu
       {sizeError && <p className={styles.notice} id="size-error" role="alert">Please select a size above.</p>}
       <div className={styles.purchase}>
         {listing?.availability && !listing.sold_out && <p>{availabilityLabels[listing.availability]}</p>}
-        {listing?.sold_out ? <p>{availabilityLabels[listing.availability ?? "sold_out"]}</p> : product.pieces && !product.price ? <a className={styles.setLink} href={`mailto:${storeEmail}?subject=${encodeURIComponent(product.name + " price enquiry")}&body=${encodeURIComponent([product.name, color, size].filter(Boolean).join(" / "))}`}>Enquire about the set price <ArrowIcon /></a>
-          : listing?.sizes?.length === 0 ? <p>No sizes available</p> : product.upcoming ? <p>Coming soon</p> : canAdd ? <AddToCartButton item={{ slug: product.slug, name: product.name, price: product.price, image: selectedColor?.image ?? product.images[0] ?? "", color, size }} /> : <button type="button" disabled={!color} onClick={() => setSizeError(true)}>{color ? "Select a size" : "Coming soon"}<span>+</span></button>}
+        {listing?.sold_out ? <p>{availabilityLabels[listing.availability ?? "sold_out"]}</p> : !listing?.price_minor ? <a className={styles.setLink} href={`mailto:${storeEmail}?subject=${encodeURIComponent(product.name + " price enquiry")}&body=${encodeURIComponent([product.name, color, size].filter(Boolean).join(" / "))}`}>Enquire about pricing <ArrowIcon /></a>
+          : listing?.sizes?.length === 0 ? <p>No sizes available</p> : canAdd ? <AddToCartButton item={{ slug: product.slug, name: product.name, price: product.price, image: selectedColor?.image ?? product.images[0] ?? "", color, size }} /> : <button type="button" onClick={() => setSizeError(true)}>Select a size<span>+</span></button>}
       </div>
       <p className={styles.help}>Unsure about your fit? <Link href="/contact">Ask us <ArrowIcon /></Link></p>
       <div className={styles.accordions}>

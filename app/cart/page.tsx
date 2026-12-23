@@ -97,7 +97,7 @@ export default function CartPage() {
                     href={`/apparel/${item.slug}`}
                     aria-label={`View ${item.name}`}
                   >
-                    {failedImages[item.lineId] ? (
+                    {!item.image || failedImages[item.lineId] ? (
                       <span className={styles.imageFallback}>HK</span>
                     ) : (
                       <Image
