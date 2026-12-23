@@ -1,5 +1,6 @@
 "use client";
 
+import CardCheckout from "./CardCheckout";
 import EmailCheckout from "./EmailCheckout";
 import { storeEmail } from "@/lib/store-email";
 import ArrowIcon from "@/components/ArrowIcon";
@@ -166,6 +167,7 @@ export default function CartPage() {
               <div><dt>Delivery</dt><dd>Confirmed with your order</dd></div>
               <div className={styles.total}><dt>Estimated total</dt><dd>{(items.some(item => item.unitPriceMinor === 0) ? "Price on request" : formatCartMoney(subtotalMinor, currency))}</dd></div>
             </dl>
+            <CardCheckout key={JSON.stringify(items.map(item => [item.lineId, item.quantity, item.unitPriceMinor]))} items={items} />
             <EmailCheckout key={JSON.stringify(items.map(item => [item.lineId, item.quantity, item.unitPriceMinor]))} items={items} />
             <Link className={styles.continue} href="/apparel"><ArrowIcon direction="left" /> Continue shopping</Link>
           </aside>
