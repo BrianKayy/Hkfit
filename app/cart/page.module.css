@@ -88,3 +88,11 @@
 }
 
 .hero { background: #eff0e9; min-height: 280px; }.hero h1 { font-weight: 450; text-transform: none; font-size: clamp(46px,6vw,75px); line-height: 1; }.hero h1 em{color:inherit}.heroCount>span { color:#777f68 }.itemInfo h2 { font-size: 22px; text-transform: none; font-weight: 500; line-height: 1.3; }.summary { background: #25291f; }.summary h2 { font-size: 38px; line-height: 1.05; text-transform: none; font-weight: 450; }.summary>p,.summary .total dd { color: #d2d8c3; }.summary .checkoutNote{color:#c1c6b5}.checkout{background:#667257}.itemInfo>div>p{color:#767e68}.itemImage{background:#eff0e9}.itemImage img{object-fit:contain}
+
+.delivery { margin-top: 24px; display: grid; gap: 14px; }
+.delivery h3 { font-family: var(--font-display), Georgia, serif; font-size: 26px; }
+.delivery label { display: grid; gap: 5px; font-size: 13px; }
+.delivery input,.delivery textarea,.delivery select { background: #faf9f4; color: #25291f; padding: 10px; font: inherit; font-size: 16px; border: 1px solid #bcc0ae; width: 100%; min-width: 0; }
+.delivery p,.delivery details { font-size: 13px; line-height: 1.5; }
+.delivery .checkout { margin: 0; font-size: 11px; }
+.summary:has(.delivery) { position: static; }

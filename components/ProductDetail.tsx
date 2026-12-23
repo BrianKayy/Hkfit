@@ -1,6 +1,7 @@
 "use client";
 
 import { availabilityLabels } from "@/lib/availability";
+import { storeEmail } from "@/lib/store-email";
 import ArrowIcon from "@/components/ArrowIcon";
 import { useState } from "react";
 import Link from "next/link";
@@ -49,7 +50,7 @@ export default function ProductDetail({ product: base }: { product: ApparelProdu
       {sizeError && <p className={styles.notice} id="size-error" role="alert">Please select a size above.</p>}
       <div className={styles.purchase}>
         {listing?.availability && !listing.sold_out && <p>{availabilityLabels[listing.availability]}</p>}
-        {listing?.sold_out ? <p>{availabilityLabels[listing.availability ?? "sold_out"]}</p> : product.pieces && !product.price ? <a className={styles.setLink} href={`mailto:hello@hkfitness.com?subject=${encodeURIComponent(product.name + " price enquiry")}&body=${encodeURIComponent([product.name, color, size].filter(Boolean).join(" / "))}`}>Enquire about the set price <ArrowIcon /></a>
+        {listing?.sold_out ? <p>{availabilityLabels[listing.availability ?? "sold_out"]}</p> : product.pieces && !product.price ? <a className={styles.setLink} href={`mailto:${storeEmail}?subject=${encodeURIComponent(product.name + " price enquiry")}&body=${encodeURIComponent([product.name, color, size].filter(Boolean).join(" / "))}`}>Enquire about the set price <ArrowIcon /></a>
           : product.upcoming ? <p>Coming soon</p> : canAdd ? <AddToCartButton item={{ slug: product.slug, name: product.name, price: product.price, image: selectedColor?.image ?? product.images[0] ?? "", color, size }} /> : <button type="button" disabled={!color} onClick={() => setSizeError(true)}>{color ? "Select a size" : "Coming soon"}<span>+</span></button>}
       </div>
       <p className={styles.help}>Unsure about your fit? <Link href="/contact">Ask us <ArrowIcon /></Link></p>
@@ -61,4 +62,3 @@ export default function ProductDetail({ product: base }: { product: ApparelProdu
     </div>
   </section>;
 }
-

@@ -31,7 +31,7 @@ Galleries support thumbnails and previous/next navigation. Colour selection swit
 
 After updating `data/product-images.json`, run `npm run images:optimize` with network access before building. The script downloads only uncached originals, scales them to at most 1600×2000, and writes WebP copies at quality 80. It preserves the Supabase originals and records missing uploads as null so broken images are excluded from galleries. Commit the generated assets and manifest with the catalog changes. The October 2 optimization produced 123 available photos totaling about 6.3 MB; six listed uploads were missing. To replace an existing photo, use a new storage filename and update the source manifest so caches also receive a new URL.
 
-Checkout is not connected. Customer care opens a prepared email in the visitor's email app and does not claim to submit an enquiry.
+Cart checkout prepares an order email with the selected items and UAE delivery details. Customers send the draft to info@hkfitness.ae from their email app. Customer care enquiries use the same inbox.
 
 ## Verification before launch
 

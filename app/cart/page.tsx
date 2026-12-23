@@ -1,5 +1,7 @@
 "use client";
 
+import EmailCheckout from "./EmailCheckout";
+import { storeEmail } from "@/lib/store-email";
 import ArrowIcon from "@/components/ArrowIcon";
 import Image from "next/image";
 import Link from "next/link";
@@ -37,7 +39,7 @@ export default function CartPage() {
         <h2 id="gift-title">A free gift with your first order</h2>
         <p>Placing your first HKFitness order? Our customer care team can confirm your gift when you order.</p>
       </div>
-      <a href="mailto:hello@hkfitness.com?subject=First%20order%20gift%20enquiry">
+      <a href={`mailto:${storeEmail}?subject=First%20order%20gift%20enquiry`}>
         Ask about my gift <ArrowIcon />
       </a>
     </section>
@@ -164,10 +166,7 @@ export default function CartPage() {
               <div><dt>Delivery</dt><dd>Confirmed with your order</dd></div>
               <div className={styles.total}><dt>Estimated total</dt><dd>{(items.some(item => item.unitPriceMinor === 0) ? "Price on request" : formatCartMoney(subtotalMinor, currency))}</dd></div>
             </dl>
-            <button className={styles.checkout} type="button" disabled title="Payment checkout will be connected next">
-              Online checkout coming soon <span aria-hidden="true"><ArrowIcon direction="right" /></span>
-            </button>
-            <p className={styles.checkoutNote}>Your selection is saved on this device. Contact customer care for pricing and ordering assistance.</p>
+            <EmailCheckout key={JSON.stringify(items.map(item => [item.lineId, item.quantity, item.unitPriceMinor]))} items={items} />
             <Link className={styles.continue} href="/apparel"><ArrowIcon direction="left" /> Continue shopping</Link>
           </aside>
         </section>
@@ -175,4 +174,3 @@ export default function CartPage() {
     </main>
   );
 }
-
