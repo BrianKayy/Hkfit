@@ -111,7 +111,7 @@ function readStoredCart() {
       .flatMap((item) => {
         const product = getApparelProduct(item.slug);
         const color = product?.colors.find((candidate) => candidate.label === item.color);
-        if (!product || product.upcoming || !color || !item.size || !product.sizes.includes(item.size)) return [];
+        if (!product || product.upcoming || !color || typeof item.size !== "string" || !item.size) return [];
         return [{
           ...item,
           name: product.name,
@@ -168,6 +168,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [storedItems, dispatch] = useReducer(cartReducer, []);
   const items = useMemo(() => storedItems.flatMap(item => {
     const listing = listings[item.slug];
+    const sizes = listing?.sizes ?? getApparelProduct(item.slug)?.sizes;
+    if (!item.size || !sizes?.includes(item.size)) return [];
     if (!listing) return [item];
     return listing.sold_out ? [] : [{ ...item, unitPriceMinor: listing.price_minor ?? 0 }];
   }), [storedItems, listings]);
@@ -199,12 +201,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       window.localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ version: STORAGE_VERSION, items }),
+        JSON.stringify({ version: STORAGE_VERSION, items: storedItems }),
       );
     } catch {
       // Keep the bag usable when browser storage is unavailable.
     }
-  }, [items, ready]);
+  }, [storedItems, ready]);
 
   const addItem = useCallback((input: CartItemInput) => {
     const quantity = clampQuantity(input.quantity ?? 1);

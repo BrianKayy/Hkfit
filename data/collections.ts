@@ -26,10 +26,10 @@ export const collections = [
     "name": "Seamless activewear sets",
     "audience": "Women",
     "category": "Sets",
-    "description": "Explore the HKFitness women’s three-piece seamless activewear set in sizes S–XL. View the gallery and compare colour options.",
+    "description": "Explore the HKFitness women’s three-piece seamless activewear set. View the gallery and compare colour options.",
     "guide": "Choose a colour on the three-piece set’s product page to see the matching look. The gallery shows the silhouette and the size selector lists options for the set.",
     "question": "Which sizes does the three-piece seamless set come in?",
-    "answer": "The set comes in S, M, L and XL."
+    "answer": "The size selector on the product page shows the sizes currently available."
   }
 ] as const;
 

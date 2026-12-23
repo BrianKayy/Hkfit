@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabase-browser";
 import type { ApparelProduct } from "@/data/apparel";
 
 import type { Availability } from "@/lib/availability";
-type Listing = { availability?: Availability; slug: string; price_minor: number | null; sold_out: boolean };
+type Listing = { sizes?: string[] | null; availability?: Availability; slug: string; price_minor: number | null; sold_out: boolean };
 const Catalog = createContext<Record<string, Listing>>({});
 export const useListings = () => useContext(Catalog);
 
@@ -27,6 +27,5 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
 
 export function listedProduct(p: ApparelProduct, listing?: Listing) {
   if (!listing) return p;
-  return { ...p, price: listing.price_minor === null ? null : "AED " + (listing.price_minor / 100).toFixed(2) };
+  return { ...p, sizes: listing.sizes ?? p.sizes, price: listing.price_minor === null ? null : "AED " + (listing.price_minor / 100).toFixed(2) };
 }
-
